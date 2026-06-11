@@ -9,6 +9,7 @@ From `configure.ac`:
 | `--with-wolfssl=PATH` | system paths | Adds wolfSSL include/library search paths |
 | `--enable-debug` | off | Defines `WOLFSPDM_DEBUG`, builds with `-g -O0` |
 | `--enable-dynamic-mem` | off | Defines `WOLFSPDM_DYNAMIC_MEMORY` and enables `wolfSPDM_New` |
+| `--disable-mldsa` | auto | Force ML-DSA off (default follows wolfSSL — see [[Post-Quantum ML-DSA]]) |
 
 ## Public feature macros
 
@@ -18,15 +19,20 @@ Defined in `wolfspdm/spdm.h` depending on build flags:
 - `WOLFSPDM_HAS_CHALLENGE` *(not defined if `NO_WOLFSPDM_CHALLENGE`)*
 - `WOLFSPDM_HAS_HEARTBEAT`
 - `WOLFSPDM_HAS_KEY_UPDATE`
+- `WOLFSPDM_HAVE_MLDSA` *(defined when ML-DSA is built in; follows wolfSSL's `WOLFSSL_HAVE_MLDSA`, suppress with `WOLFSPDM_NO_MLDSA`)*
 
 ## Size and protocol constants
 
-From `wolfspdm/spdm.h` and `wolfspdm/spdm_types.h`:
+From `wolfspdm/spdm.h` and `wolfspdm/spdm_types.h`. The buffer/context defaults
+grow when ML-DSA is built in so ML-DSA-65 payloads fit a single message
+(all three buffer caps are overridable with `-D`):
 
-- `WOLFSPDM_CTX_STATIC_SIZE` = `32768`
-- `WOLFSPDM_MAX_MSG_SIZE` = `4096`
-- `WOLFSPDM_MAX_CERT_CHAIN` = `4096`
-- `WOLFSPDM_MAX_TRANSCRIPT` = `4096`
+| Constant | Classical | With ML-DSA |
+|----------|-----------|-------------|
+| `WOLFSPDM_CTX_STATIC_SIZE` | `32768` | `73728` |
+| `WOLFSPDM_MAX_MSG_SIZE` | `4096` | `8192` |
+| `WOLFSPDM_MAX_CERT_CHAIN` | `4096` | `24576` |
+| `WOLFSPDM_MAX_TRANSCRIPT` | `4096` | `16384` |
 
 Version constants:
 - `SPDM_VERSION_12`, `SPDM_VERSION_13`, `SPDM_VERSION_14`

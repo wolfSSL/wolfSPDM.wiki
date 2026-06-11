@@ -38,6 +38,14 @@ Maximum negotiated version can be capped with `wolfSPDM_SetMaxVersion`.
 - AEAD: AES-256-GCM
 - Key schedule: SPDM key schedule + HKDF-SHA384
 
+## Post-quantum signatures (SPDM 1.4, optional)
+
+When built against a wolfSSL with ML-DSA (FIPS 204), wolfSPDM additionally
+advertises **ML-DSA-44 / ML-DSA-65 / ML-DSA-87** in the SPDM 1.4 `PqcAsymAlgo`
+field (dual-stack alongside ECDSA P-384). The responder selects exactly one
+signature algorithm; wolfSPDM verifies whichever was negotiated. See
+[[Post-Quantum ML-DSA]].
+
 ## Notable implementation scope
 
 - Requester-only implementation (no responder role)
